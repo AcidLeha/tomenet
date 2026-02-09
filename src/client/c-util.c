@@ -13565,7 +13565,7 @@ void do_cmd_options(void) {
 #ifdef WINDOWS
 			save_term_data_to_term_prefs();
 			c_msg_format("\377wSaved current configuration to %s.", ini_file);
-#elif USE_X11
+#elif defined(USE_X11) || defined(USE_SDL)
 			all_term_data_to_term_prefs();
 			write_mangrc(FALSE, FALSE, FALSE);
 			c_msg_format("\377wSaved current configuration to %s.", mangrc_filename);

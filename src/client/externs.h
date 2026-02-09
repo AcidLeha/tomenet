@@ -8,8 +8,14 @@
  */
 
 #ifdef REGEX_SEARCH
- /* Just for regex_t type in function parameters */
- #include <regex.h>
+/* Just for regex_t type in function parameters */
+#include <regex.h>
+#endif
+
+#ifdef USE_SDL
+extern errr init_sdl(void);
+extern void resize_main_window_sdl(int cols, int rows);
+extern void all_term_data_to_term_prefs(void);
 #endif
 
 #ifdef USE_GCU
@@ -20,16 +26,16 @@ extern void resize_main_window_gcu(int cols, int rows);
 
 #ifdef USE_X11
 extern errr init_x11(void);
- #if 0
+#if 0
     extern void turn_off_numlock_X11(void);
- #endif
- #if 1 /* CHANGE_FONTS_X11 */
-    extern void change_font(int s);
-    extern const char* get_font_name(int term_idx);
-    extern void set_font_name(int term_idx, char* fnt);
-    extern void term_toggle_visibility(int term_idx);
-    extern bool term_get_visibility(int term_idx);
- #endif
+#endif
+#if 1 /* CHANGE_FONTS_X11 */
+extern void change_font(int s);
+extern const char *get_font_name(int term_idx);
+extern void set_font_name(int term_idx, char *fnt);
+extern void term_toggle_visibility(int term_idx);
+extern bool term_get_visibility(int term_idx);
+#endif
 
 extern void resize_main_window_x11(int cols, int rows);
 extern bool ask_for_bigmap(void);
@@ -38,7 +44,8 @@ extern void animate_palette(void);
 extern void set_palette(byte c, byte r, byte g, byte b);
 extern void get_palette(byte c, byte *r, byte *g, byte *b);
 extern void refresh_palette(void);
-extern int get_misc_fonts(char *output_list, int max_misc_fonts, int max_font_name_length, int max_fonts);
+extern int get_misc_fonts(char *output_list, int max_misc_fonts,
+                          int max_font_name_length, int max_fonts);
 extern void set_window_title_x11(int term_idx, cptr title);
 #elif defined(USE_GCU)
 extern bool term_get_visibility(int term_idx);
@@ -68,7 +75,6 @@ extern errr init_amy(void);
 #ifdef USE_GTK
 extern errr init_gtk(int, char **);
 #endif
-
 
 /*
  * Not-so-Automatically generated "variable" declarations
@@ -100,7 +106,7 @@ extern byte adj_mag_fail[];
 extern s16b ddx[10];
 extern s16b ddy[10];
 extern char hexsym[16];
-//extern owner_type owners[MAX_STORES][MAX_STORE_OWNERS];
+// extern owner_type owners[MAX_STORES][MAX_STORE_OWNERS];
 extern option_type option_info[];
 extern cptr stat_names[6];
 extern cptr stat_names_reduced[6];
@@ -114,7 +120,6 @@ extern cptr melee_techniques[16];
 extern cptr ranged_techniques[16];
 extern byte adj_int_pow[];
 extern magic_type innate_powers[128];
-
 
 /* variable.c */
 extern bool bad_solid_mapping;
@@ -184,7 +189,8 @@ extern char guildhall_pos[14];
 
 extern setup_t Setup;
 extern client_setup_t Client_setup;
-/* Additional local graphics info for mapping a received character to a specific sub-tileset */
+/* Additional local graphics info for mapping a received character to a specific
+ * sub-tileset */
 extern signed char c_subtileset[MAX_GFX_TILES];
 
 extern bool shopping, perusing, local_map_active;
@@ -206,7 +212,7 @@ extern c_player_extra c_player;
 extern c_player_extra *c_p_ptr;
 /* extern char body_name[80]; */
 extern s32b exp_adv, exp_adv_prev;
-extern byte half_exp; //EXP_BAR_FINESCALE
+extern byte half_exp; // EXP_BAR_FINESCALE
 
 extern char location_name2[MAX_CHARS], location_pre[10];
 
@@ -219,7 +225,8 @@ extern byte item_tester_tval;
 extern s16b item_tester_max_weight;
 extern bool (*item_tester_hook)(object_type *o_ptr);
 extern bool item_tester_hook_device(object_type *o_ptr);
-extern bool item_tester_hook_device_charge(object_type *o_ptr); //ENABLE_DEMOLITIONIST
+extern bool
+item_tester_hook_device_charge(object_type *o_ptr); // ENABLE_DEMOLITIONIST
 
 extern bool item_tester_hook_armour(object_type *o_ptr);
 extern bool item_tester_hook_nonart_armour(object_type *o_ptr);
@@ -229,7 +236,8 @@ extern bool item_tester_hook_nonart_armour_no_shield(object_type *o_ptr);
 extern bool item_tester_hook_armour_no_cloak(object_type *o_ptr);
 extern bool item_tester_hook_nonart_armour_no_cloak(object_type *o_ptr);
 extern bool item_tester_hook_armour_no_shield_no_cloak(object_type *o_ptr);
-extern bool item_tester_hook_nonart_armour_no_shield_no_cloak(object_type *o_ptr);
+extern bool
+item_tester_hook_nonart_armour_no_shield_no_cloak(object_type *o_ptr);
 
 extern bool item_tester_hook_cloak(object_type *o_ptr);
 extern bool item_tester_hook_nonart_cloak(object_type *o_ptr);
@@ -241,7 +249,8 @@ extern bool item_tester_hook_custom_tome(object_type *o_ptr);
 extern bool item_tester_hook_rune_enchant(object_type *o_ptr);
 extern bool item_tester_hook_id(object_type *o_ptr);
 extern bool item_tester_hook_starid(object_type *o_ptr);
-extern bool item_tester_hook_chemical(object_type *o_ptr); //ENABLE_DEMOLITIONIST
+extern bool
+item_tester_hook_chemical(object_type *o_ptr); // ENABLE_DEMOLITIONIST
 extern bool item_tester_hook_ammo(object_type *o_ptr);
 extern bool item_tester_hook_nonart_ammo(object_type *o_ptr);
 extern bool item_tester_hook_ranged(object_type *o_ptr);
@@ -251,17 +260,18 @@ extern bool item_tester_hook_nonart_melee(object_type *o_ptr);
 extern bool item_tester_hook_trapkit_fa(object_type *o_ptr);
 extern bool item_tester_hook_nonart_trapkit_fa(object_type *o_ptr);
 
-
 extern int special_line_type;
 extern int special_page_size;
 extern char special_line_title[ONAME_LEN], special_line_first[ONAME_LEN];
 
 extern bool inkey_base;
 extern bool inkey_scan;
-extern bool inkey_max_line; /* Make inkey() exit if we receive a 'max_line' value */
-extern bool inkey_flag; /* We're currently reading keyboard input (via inkey()) */
+extern bool
+    inkey_max_line; /* Make inkey() exit if we receive a 'max_line' value */
+extern bool
+    inkey_flag; /* We're currently reading keyboard input (via inkey()) */
 extern bool inkey_interact_macros; /* In macro menu, no macros may act */
-extern bool inkey_msg;/* A chat message is currently being entered */
+extern bool inkey_msg; /* A chat message is currently being entered */
 
 extern bool inkey_letter_all;
 
@@ -304,10 +314,7 @@ extern s32b message__tail_impscroll;
 extern s32b *message__ptr_impscroll;
 extern char *message__buf_impscroll;
 
-
-
-
-extern bool msg_flag; //no effect
+extern bool msg_flag; // no effect
 
 extern term *ang_term[ANGBAND_TERM_MAX];
 extern u32b window_flag[ANGBAND_TERM_MAX];
@@ -328,7 +335,8 @@ extern bool csheet_horiz;
 extern bool valid_dna, dedicated;
 extern u16b race, dna_race;
 extern u16b class, dna_class;
-extern cptr dna_class_title; //ENABLE_DEATHKNIGHT, ENABLE_HELLKNIGHT, ENABLE_CPRIEST
+extern cptr
+    dna_class_title; // ENABLE_DEATHKNIGHT, ENABLE_HELLKNIGHT, ENABLE_CPRIEST
 extern u16b sex, dna_sex;
 extern u32b mode;
 extern u16b lives;
@@ -348,7 +356,8 @@ extern player_race *race_info;
 extern player_class *class_info;
 extern player_trait *trait_info;
 
-//the +16 are just for some future-proofing, to avoid needing to update the client
+// the +16 are just for some future-proofing, to avoid needing to update the
+// client
 extern char attribute_diz[6][8][61];
 extern char race_diz[MAX_RACE + 16][12][61];
 extern char class_diz[MAX_CLASS + 16][12][61];
@@ -371,9 +380,14 @@ extern char use_graphics_errstr[MAX_CHARS_WIDE];
 #ifdef USE_GRAPHICS
 extern char graphic_tiles[256], graphic_subtiles_file[MAX_SUBFONTS][256];
 extern bool graphic_subtiles[MAX_SUBFONTS];
-extern char32_t kidx_po_rain_char, kidx_po_rain_e1_char, kidx_po_rain_e2_char, kidx_po_rain_w1_char, kidx_po_rain_w2_char, kidx_po_snow_char, kidx_po_sand_char;
-extern char32_t kidx_po_d10f_tl, kidx_po_d10f_t, kidx_po_d10f_tr, kidx_po_d10f_bl, kidx_po_d10f_b, kidx_po_d10f_br;
-extern byte kidx_po_rain_attr, kidx_po_rain_e1_attr, kidx_po_rain_e2_attr, kidx_po_rain_w1_attr, kidx_po_rain_w2_attr, kidx_po_snow_attr, kidx_po_sand_attr;
+extern char32_t kidx_po_rain_char, kidx_po_rain_e1_char, kidx_po_rain_e2_char,
+    kidx_po_rain_w1_char, kidx_po_rain_w2_char, kidx_po_snow_char,
+    kidx_po_sand_char;
+extern char32_t kidx_po_d10f_tl, kidx_po_d10f_t, kidx_po_d10f_tr,
+    kidx_po_d10f_bl, kidx_po_d10f_b, kidx_po_d10f_br;
+extern byte kidx_po_rain_attr, kidx_po_rain_e1_attr, kidx_po_rain_e2_attr,
+    kidx_po_rain_w1_attr, kidx_po_rain_w2_attr, kidx_po_snow_attr,
+    kidx_po_sand_attr;
 extern rawpict_tile tiles_rawpict_org[MAX_TILES_RAWPICT + 1];
 extern rawpict_tile tiles_rawpict_org_sub[MAX_SUBFONTS][MAX_TILES_RAWPICT + 1];
 extern signed char tiles_rawpict_subtileset[MAX_TILES_RAWPICT + 1];
@@ -384,7 +398,6 @@ extern bool noweather_mode;
 extern bool no_lua_updates;
 extern bool skip_motd;
 extern byte save_chat;
-
 
 extern client_opts c_cfg;
 #ifdef GLOBAL_BIG_MAP
@@ -400,7 +413,7 @@ extern skill_type s_info[MAX_SKILLS];
 
 extern s16b flush_count;
 
-extern char reason[MAX_CHARS];	/* Receive_quit */
+extern char reason[MAX_CHARS]; /* Receive_quit */
 
 /*
  * The spell list of schools
@@ -457,7 +470,7 @@ extern bool auto_inscription_force[MAX_AUTO_INSCRIPTIONS];
 #ifdef REGEX_SEARCH
 extern bool auto_inscription_invalid[MAX_AUTO_INSCRIPTIONS];
 #endif
-extern bool auto_inscription_subinven[MAX_AUTO_INSCRIPTIONS];//ENABLE_SUBINVEN
+extern bool auto_inscription_subinven[MAX_AUTO_INSCRIPTIONS]; // ENABLE_SUBINVEN
 extern bool auto_inscription_disabled[MAX_AUTO_INSCRIPTIONS];
 
 /* Monster health memory (health_redraw) */
@@ -494,21 +507,22 @@ extern void get_char_info(void);
 extern bool get_server_name(void);
 extern void create_random_name(int race, char *name);
 #ifdef META_PINGS
-extern int meta_pings_servers, meta_pings_ticks, meta_pings_server_duplicate[META_PINGS], meta_pings_result[META_PINGS];
+extern int meta_pings_servers, meta_pings_ticks,
+    meta_pings_server_duplicate[META_PINGS], meta_pings_result[META_PINGS];
 extern char meta_pings_server_name[META_PINGS][MAX_CHARS];
 extern bool meta_pings_stuck[META_PINGS];
- #ifdef WINDOWS
+#ifdef WINDOWS
 extern char meta_pings_xpath[1024];
- #endif
- #ifdef META_PINGS_CREATEFILE
+#endif
+#ifdef META_PINGS_CREATEFILE
 extern HANDLE fhan[META_PINGS];
 extern SECURITY_ATTRIBUTES sa[META_PINGS];
 extern STARTUPINFO si[META_PINGS];
 extern PROCESS_INFORMATION pi[META_PINGS];
- #endif
- #ifdef META_DISPLAYPINGS_LATER
+#endif
+#ifdef META_DISPLAYPINGS_LATER
 extern bool refresh_meta_once;
- #endif
+#endif
 #endif
 #ifdef EXPERIMENTAL_META
 bool meta_connect(void);
@@ -578,7 +592,7 @@ extern void cmd_pray(void);
 extern void cmd_mimic(void);
 extern void cmd_fight(void);
 extern void cmd_ghost(void);
-//extern void cmd_mind(void); done by cmd_telekinesis
+// extern void cmd_mind(void); done by cmd_telekinesis
 extern void cmd_load_pref(void);
 extern void cmd_redraw(void);
 extern void cmd_purchase_house(void);
@@ -592,7 +606,8 @@ extern void cmd_telekinesis(void);
 extern void cmd_cloak(void);
 extern void cmd_lagometer(void);
 extern void cmd_force_stack(void);
-extern void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_string);
+extern void cmd_the_guide(byte init_search_type, int init_lineno,
+                          char *init_search_string);
 
 /* c-files.c */
 extern void text_to_ascii(char *buf, cptr str);
@@ -603,7 +618,8 @@ extern void init_file_paths(char *path);
 extern errr process_pref_file(cptr buf);
 extern errr process_pref_file_manual(cptr buf);
 extern errr process_pref_file_aux(char *buf, cptr name, bool quiet);
-extern errr process_pref_file_aux_aux(char *buf, byte fmt, signed char subtileset);
+extern errr process_pref_file_aux_aux(char *buf, byte fmt,
+                                      signed char subtileset);
 extern errr load_charspec_macros(cptr cname);
 extern void show_motd(int delay);
 extern void peruse_file(void);
@@ -619,8 +635,9 @@ extern void save_birth_file(cptr cname, bool touch);
 extern void load_birth_file(cptr cname);
 extern bool within_cmd_player;
 extern int within_cmd_player_ticks;
-extern bool jukebox_play_all, jukebox_play_all_done; //ENABLE_JUKEBOX
-extern int jukebox_playing, jukebox_play_all_prev, jukebox_playing_song, jukebox_play_all_prev_song; //ENABLE_JUKEBOX
+extern bool jukebox_play_all, jukebox_play_all_done; // ENABLE_JUKEBOX
+extern int jukebox_playing, jukebox_play_all_prev, jukebox_playing_song,
+    jukebox_play_all_prev_song; // ENABLE_JUKEBOX
 extern int check_guide_checksums(bool forced);
 #ifdef WINDOWS
 extern void screenshot_result_check(void);
@@ -635,10 +652,14 @@ extern void initialize_player_pref_files(void);
 extern void initialize_player_ins_files(void);
 extern void client_init(char *argv1, bool skip);
 extern s32b char_creation_flags;
-extern void monster_lore_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN], bool to_chat);
-extern void monster_stats_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN], bool to_chat);
-extern void artifact_lore_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool to_chat);
-extern void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool to_chat);
+extern void monster_lore_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN],
+                             bool to_chat);
+extern void monster_stats_aux(int ridx, int rlidx,
+                              char paste_lines[18][MSG_LEN], bool to_chat);
+extern void artifact_lore_aux(int aidx, int alidx,
+                              char paste_lines[18][MSG_LEN], bool to_chat);
+extern void artifact_stats_aux(int aidx, int alidx,
+                               char paste_lines[18][MSG_LEN], bool to_chat);
 extern bool check_dir2(cptr s);
 extern void init_guide(void);
 extern void ask_for_graphics_generic(void);
@@ -701,7 +722,7 @@ extern void c_message_add_chat(cptr msg);
 extern void c_message_add_msgnochat(cptr msg);
 extern void c_message_add_impscroll(cptr msg);
 extern void c_msg_print(cptr msg);
-extern void c_msg_format(cptr fmt, ...)  __attribute__ ((format (printf, 1, 2)));
+extern void c_msg_format(cptr fmt, ...) __attribute__((format(printf, 1, 2)));
 extern s32b c_get_quantity(cptr prompt, int predef, int max);
 extern s32b c_get_number(cptr prompt, s32b predef, s32b min, s32b max);
 extern bool askfor_aux(char *buf, int len, char mode);
@@ -716,9 +737,12 @@ extern void options_immediate(bool init);
 extern void do_cmd_options(void);
 extern void c_close_game(cptr reason);
 extern void my_memfrob(void *s, int n);
-extern bool is_newer_than(version_type *version, int major, int minor, int patch, int extra, int branch, int build);
-extern bool is_older_than(version_type *version, int major, int minor, int patch, int extra, int branch, int build);
-extern bool is_same_as(version_type *version, int major, int minor, int patch, int extra, int branch, int build);
+extern bool is_newer_than(version_type *version, int major, int minor,
+                          int patch, int extra, int branch, int build);
+extern bool is_older_than(version_type *version, int major, int minor,
+                          int patch, int extra, int branch, int build);
+extern bool is_same_as(version_type *version, int major, int minor, int patch,
+                       int extra, int branch, int build);
 #ifdef USE_SOUND_2010
 extern void interact_audio(void);
 extern void audio_pack_selector(void);
@@ -730,9 +754,11 @@ extern bool sound_bell(void);
 extern bool sound_page(void);
 extern bool sound_warning(void);
 extern int bell_sound_idx, page_sound_idx, warning_sound_idx;
-extern int rain1_sound_idx, rain2_sound_idx, snow1_sound_idx, snow2_sound_idx, thunder_sound_idx;
+extern int rain1_sound_idx, rain2_sound_idx, snow1_sound_idx, snow2_sound_idx,
+    thunder_sound_idx;
 extern int browse_sound_idx, browsebook_sound_idx, browseinven_sound_idx;
-extern int casino_craps_sound_idx, casino_inbetween_sound_idx, casino_wheel_sound_idx, casino_slots_sound_idx;
+extern int casino_craps_sound_idx, casino_inbetween_sound_idx,
+    casino_wheel_sound_idx, casino_slots_sound_idx;
 #endif
 extern errr options_dump(cptr fname);
 extern bool parse_macro;
@@ -753,7 +779,8 @@ extern char original_commands(char command);
 extern char roguelike_commands(char command);
 extern void copy_to_clipboard(char *buf, bool chat_input);
 extern bool paste_from_clipboard(char *buf, bool global);
-extern void colour_bignum(s32b bn, s32b bn_max, char *out_val, byte method, bool afford);
+extern void colour_bignum(s32b bn, s32b bn_max, char *out_val, byte method,
+                          bool afford);
 extern void set_bigmap(int bm, bool verbose);
 extern void apply_auto_inscriptions(int insc_idx);
 extern int check_guard_inscription_str(cptr ax, char what);
@@ -775,13 +802,17 @@ extern void store_do_command(int num, bool one);
 /* c-xtra1.c */
 extern void prt_stat(int stat, bool boosted);
 extern void prt_title(cptr title);
-extern void prt_level(int level, int max_lev, int max_plv, s32b max, s32b cur, s32b adv, s32b adv_prev);
+extern void prt_level(int level, int max_lev, int max_plv, s32b max, s32b cur,
+                      s32b adv, s32b adv_prev);
 extern void prt_gold(int gold);
 extern void prt_ac(int ac, bool boosted, bool unknown);
 extern void prt_hp(int max, int cur, bool bar, bool boosted);
-extern void prt_party_stats(int member_num, byte color, char *member_name, int member_lev, int member_chp, int member_mhp, int member_cmp, int member_mmp);
+extern void prt_party_stats(int member_num, byte color, char *member_name,
+                            int member_lev, int member_chp, int member_mhp,
+                            int member_cmp, int member_mmp);
 extern void prt_mp(int max, int cur, bool bar);
-extern void prt_depth(int x, int y, int z, bool town, int colour, int colour_sector, cptr buf);
+extern void prt_depth(int x, int y, int z, bool town, int colour,
+                      int colour_sector, cptr buf);
 extern void prt_hunger(int food);
 extern void prt_blind_hallu(char blind_hallu);
 extern void prt_confused(bool confused);
@@ -806,9 +837,14 @@ extern void window_stuff(void);
 extern void prt_sane(byte attr, cptr buf);
 extern void cnv_stat(int val, char *out_val);
 extern void prt_AFK(byte afk);
-extern void prt_encumberment(byte cumber_armor, byte awkward_armor, byte cumber_glove, byte heavy_wield, byte heavy_shield, byte heavy_shoot,
-    byte icky_wield, byte awkward_wield, byte easy_wield, byte cumber_weight, byte monk_heavyarmor, byte rogue_heavyarmor, byte awkward_shoot,
-    byte heavy_swim, byte heavy_tool);
+extern void prt_encumberment(byte cumber_armor, byte awkward_armor,
+                             byte cumber_glove, byte heavy_wield,
+                             byte heavy_shield, byte heavy_shoot,
+                             byte icky_wield, byte awkward_wield,
+                             byte easy_wield, byte cumber_weight,
+                             byte monk_heavyarmor, byte rogue_heavyarmor,
+                             byte awkward_shoot, byte heavy_swim,
+                             byte heavy_tool);
 extern void prt_extra_status(cptr status);
 extern void prt_stamina(int max, int cur, bool bar);
 extern void display_lagometer(bool display_commands);
@@ -826,12 +862,14 @@ extern void prt_indicator_esp(bool is_active);
 extern void prt_indicator_melee_brand(bool is_active);
 extern void prt_indicator_regen(bool is_active);
 extern void prt_indicator_dispersion(bool is_active);
-extern void prt_indicator_charm_tstorm(bool is_active_charm, bool is_active_tstorm);
+extern void prt_indicator_charm_tstorm(bool is_active_charm,
+                                       bool is_active_tstorm);
 extern void prt_indicator_pfe_crit(bool is_active_pfe, bool is_active_crit);
 extern void prt_indicator_shield(u32b flags);
 extern void prt_indicator_probtravel(bool is_active);
 
-extern void prt_whats_under_your_feet(char *o_name, bool crossmod_item, bool cant_see, bool on_pile);
+extern void prt_whats_under_your_feet(char *o_name, bool crossmod_item,
+                                      bool cant_see, bool on_pile);
 extern char whats_under_your_feet[ONAME_LEN];
 
 extern void apply_auto_pickup(char *item_name);
@@ -839,39 +877,48 @@ extern void apply_auto_pickup(char *item_name);
 extern int p_speed;
 extern bool no_tele_grid;
 extern void do_weather(bool no_weather);
-extern int weather_type, weather_wind, weather_gen_speed, weather_intensity, weather_speed_rain, weather_speed_snow, weather_speed_sand;
-extern int weather_elements, weather_element_x[1024], weather_element_y[1024], weather_element_ydest[1024], weather_element_type[1024];
+extern int weather_type, weather_wind, weather_gen_speed, weather_intensity,
+    weather_speed_rain, weather_speed_snow, weather_speed_sand;
+extern int weather_elements, weather_element_x[1024], weather_element_y[1024],
+    weather_element_ydest[1024], weather_element_type[1024];
 extern int weather_panel_x, weather_panel_y;
 extern bool weather_panel_changed;
-extern byte panel_map_a[MAX_WINDOW_WID][MAX_WINDOW_HGT]; //bigger to allow fullscreen_weather for RAINY_TOMB
+extern byte panel_map_a[MAX_WINDOW_WID]
+                       [MAX_WINDOW_HGT]; // bigger to allow fullscreen_weather
+                                         // for RAINY_TOMB
 extern char32_t panel_map_c[MAX_WINDOW_WID][MAX_WINDOW_HGT];
 #ifdef GRAPHICS_BG_MASK
-extern byte panel_map_a_back[MAX_WINDOW_WID][MAX_WINDOW_HGT]; //bigger to allow fullscreen_weather for RAINY_TOMB
+extern byte panel_map_a_back[MAX_WINDOW_WID][MAX_WINDOW_HGT]; // bigger to allow
+                                                              // fullscreen_weather
+                                                              // for RAINY_TOMB
 extern char32_t panel_map_c_back[MAX_WINDOW_WID][MAX_WINDOW_HGT];
 #endif
-extern int cloud_x1[10], cloud_y1[10], cloud_x2[10], cloud_y2[10], cloud_dsum[10];
+extern int cloud_x1[10], cloud_y1[10], cloud_x2[10], cloud_y2[10],
+    cloud_dsum[10];
 extern int cloud_xm100[10], cloud_ym100[10], cloud_xfrac[10], cloud_yfrac[10];
 
 extern void fix_playerlist(void);
 extern void check_for_playerlist(void);
 extern void do_animate_lightning(bool reset);
 extern void do_animate_screenflash(bool reset);
-extern bool fullscreen_weather; //RAINY_TOMB
+extern bool fullscreen_weather; // RAINY_TOMB
 
 /* c-xtra2.c */
 extern void do_cmd_messages(void);
 extern void do_cmd_messages_important(void);
 extern errr dump_messages(cptr name, int lines, int mode);
-extern void dump_messages_aux(FILE *fff, int lines, int mode, bool ignore_color);
+extern void dump_messages_aux(FILE *fff, int lines, int mode,
+                              bool ignore_color);
 
 /* client.c */
-extern bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only);
+extern bool write_mangrc(bool creds_only, bool update_creds,
+                         bool audiopacks_only);
 extern bool write_mangrc_colourmap(void);
 typedef struct {
-	bool visible;
-	int x, y;
-	int columns, lines;
-	char font[256]; /* Paranoia: actually, 6 should be sufficient */
+  bool visible;
+  int x, y;
+  int columns, lines;
+  char font[256]; /* Paranoia: actually, 6 should be sufficient */
 } generic_term_info;
 extern generic_term_info term_prefs[10];
 extern char mangrc_filename[100];
@@ -904,11 +951,12 @@ extern int next_frame(void);
 
 extern int Send_file_check(int ind, unsigned short id, char *fname);
 extern int Send_file_init(int ind, unsigned short id, char *fname);
-extern int Send_file_data(int ind, unsigned short id, char *buf, unsigned short len);
+extern int Send_file_data(int ind, unsigned short id, char *buf,
+                          unsigned short len);
 extern int Send_file_end(int ind, unsigned short id);
 extern int Receive_file_data(int ind, unsigned short len, char *buffer);
 extern int Send_raw_key(int key);
-//extern int Send_mind(void); instead using Send_telekinesis
+// extern int Send_mind(void); instead using Send_telekinesis
 extern int Send_mimic(int spell);
 extern int Send_search(void);
 extern int Send_walk(int dir);
@@ -985,8 +1033,10 @@ extern int Send_spike(int dir);
 extern int Send_skill_mod(int i);
 extern int Send_skill_dev(int i, bool dev);
 extern int Send_store_examine(int item);
-extern int Send_store_command(int action, int item, int item2, int amt, int gold);
-extern int Send_activate_skill(int mkey, int book, int spell, int dir, int item, int aux);
+extern int Send_store_command(int action, int item, int item2, int amt,
+                              int gold);
+extern int Send_activate_skill(int mkey, int book, int spell, int dir, int item,
+                               int aux);
 extern int Send_ping(void);
 extern int Send_sip(void);
 extern int Send_telekinesis(void);
@@ -1045,8 +1095,10 @@ extern s16b new_school(int i, cptr name, s16b skill);
 extern s16b new_spell(int i, cptr name);
 extern spell_type *grab_spell_type(s16b num);
 extern school_type *grab_school_type(s16b num);
-extern s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus);
-extern s32b lua_spell_chance(int i, s32b chance, int level, int skill_level, int mana, int cur_mana, int stat);
+extern s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min,
+                          s32b bonus);
+extern s32b lua_spell_chance(int i, s32b chance, int level, int skill_level,
+                             int mana, int cur_mana, int stat);
 extern int get_inven_sval(int Ind, int inven_slot);
 extern s16b get_inven_xtra(int Ind, int inven_slot, int n);
 extern bool get_item_aux(int *cp, cptr pmt, bool equip, bool inven, bool floor);
@@ -1063,20 +1115,26 @@ extern int color_char_to_attr(char c);
 extern int color_char_ext_to_attr(char c);
 extern byte mh_attr(int max);
 extern char *my_strcasestr(const char *big, const char *little);
-extern char *my_strcasestr_skipcol(const char *big, const char *little, byte strict);
-extern char *my_strstr_skipcol(const char *big, const char *little, byte strict);
+extern char *my_strcasestr_skipcol(const char *big, const char *little,
+                                   byte strict);
+extern char *my_strstr_skipcol(const char *big, const char *little,
+                               byte strict);
 #ifdef REGEX_SEARCH
-extern bool my_strregexp_skipcol(char *buf2, regex_t re_src, char *searchstr_re, char *withinsearch, int *next_start);
+extern bool my_strregexp_skipcol(char *buf2, regex_t re_src, char *searchstr_re,
+                                 char *withinsearch, int *next_start);
 #endif
-extern char *roman_suffix(char* cname);
+extern char *roman_suffix(char *cname);
 extern bool wearable_p(object_type *o_ptr);
 #ifdef ENABLE_SUBINVEN
-//extern int get_subinven_size(int sval);
+// extern int get_subinven_size(int sval);
 #endif
-extern struct u32b_char_dict_t *u32b_char_dict_set(struct u32b_char_dict_t *start, uint32_t key, char value);
+extern struct u32b_char_dict_t *
+u32b_char_dict_set(struct u32b_char_dict_t *start, uint32_t key, char value);
 extern char *u32b_char_dict_get(struct u32b_char_dict_t *start, uint32_t key);
-extern struct u32b_char_dict_t *u32b_char_dict_unset(struct u32b_char_dict_t *start, uint32_t key);
-extern struct u32b_char_dict_t *u32b_char_dict_free(struct u32b_char_dict_t *start);
+extern struct u32b_char_dict_t *
+u32b_char_dict_unset(struct u32b_char_dict_t *start, uint32_t key);
+extern struct u32b_char_dict_t *
+u32b_char_dict_free(struct u32b_char_dict_t *start);
 extern bool validate_screen_dimensions(s16b *width, s16b *height);
 extern int distance(int y1, int x1, int y2, int x2);
 
@@ -1091,10 +1149,13 @@ extern int local_file_err(int ind, unsigned short fnum);
 extern void do_xfers(void);
 extern int get_xfers_num(void);
 extern int check_return(int ind, unsigned short fnum, u32b sum, int Ind);
-extern int check_return_new(int ind, unsigned short fnum, const unsigned char digest[16], int Ind);
+extern int check_return_new(int ind, unsigned short fnum,
+                            const unsigned char digest[16], int Ind);
 extern int remote_update(int ind, char *fname, unsigned short chunksize);
-extern void md5_digest_to_bigendian_uint(unsigned digest_out[4], const unsigned char digest[16]);
-extern void md5_digest_to_char_array(unsigned char digest_out[16], const unsigned digest[4]);
+extern void md5_digest_to_bigendian_uint(unsigned digest_out[4],
+                                         const unsigned char digest[16]);
+extern void md5_digest_to_char_array(unsigned char digest_out[16],
+                                     const unsigned digest[4]);
 
 /*
  * Hack -- conditional (or "bizarre") externs
@@ -1107,7 +1168,7 @@ extern void user_name(char *buf, int id);
 
 #ifndef HAS_MEMSET
 /* util.c */
-extern char *memset(char*, int, huge);
+extern char *memset(char *, int, huge);
 #endif
 
 #ifndef HAS_STRICMP
@@ -1131,9 +1192,9 @@ extern void tiles_rawpict_scale(void);
 /* main-win.c */
 /* extern int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, ...); */
 extern void change_font(int s);
-extern const char* get_font_name(int term_idx);
+extern const char *get_font_name(int term_idx);
 extern void tiles_rawpict_scale(void);
- #ifdef USE_LOGFONT
+#ifdef USE_LOGFONT
 extern int win_get_logfont_w(int term_idx);
 extern int win_get_logfont_h(int term_idx);
 extern void win_logfont_inc(int term_idx, bool wh);
@@ -1141,8 +1202,8 @@ extern void win_logfont_dec(int term_idx, bool wh);
 extern void win_logfont_set(int term_idx, char *sizestr);
 extern void win_logfont_set_aa(int term_idx, bool antialiased);
 extern bool win_logfont_get_aa(int term_idx);
- #endif
-extern void set_font_name(int term_idx, char* fnt);
+#endif
+extern void set_font_name(int term_idx, char *fnt);
 extern void term_toggle_visibility(int term_idx);
 extern bool term_get_visibility(int term_idx);
 extern void resize_main_window_win(int cols, int rows);
@@ -1170,14 +1231,15 @@ extern int audio_sfx, audio_music;
 extern cptr ini_file;
 
 #ifdef USE_SOUND_2010
-//externs.h:
+// externs.h:
 extern void (*mixing_hook)(void);
 extern bool (*sound_hook)(int, int, int, s32b, int, int);
 extern void (*sound_ambient_hook)(int);
 extern void (*sound_weather_hook)(int);
 extern void (*sound_weather_hook_vol)(int, int);
 extern bool (*music_hook)(int), (*music_hook_vol)(int, char);
-extern bool sound(int val, int type, int vol, s32b player_id, int dist_x, int dist_y);
+extern bool sound(int val, int type, int vol, s32b player_id, int dist_x,
+                  int dist_y);
 extern bool music(int val);
 extern bool music_volume(int val, char vol);
 extern void sound_ambient(int val);
@@ -1187,53 +1249,67 @@ extern void set_mixing(void);
 extern void weather_handle_fading(void);
 extern void ambient_handle_fading(void);
 extern void mixer_fadeall(void);
-extern int music_cur, music_cur_song, music_next, music_next_song, weather_channel, weather_current, weather_current_vol, weather_channel_volume, ambient_channel, ambient_current, ambient_channel_volume;
-extern int music_cur_repeat, jukebox_org_song, jukebox_org_repeat, jukebox_org_vol;
+extern int music_cur, music_cur_song, music_next, music_next_song,
+    weather_channel, weather_current, weather_current_vol,
+    weather_channel_volume, ambient_channel, ambient_current,
+    ambient_channel_volume;
+extern int music_cur_repeat, jukebox_org_song, jukebox_org_repeat,
+    jukebox_org_vol;
 extern bool jukebox_gamemusicchanged;
 extern int sound_cur, sound_cur_wav;
 extern char music_vol;
 extern int weather_sound_change, weather_fading, ambient_fading;
 extern int cfg_audio_rate, cfg_max_channels, cfg_audio_buffer;
-extern bool cfg_audio_master, cfg_audio_music, cfg_audio_sound, cfg_audio_weather, no_cache_audio, weather_resume, ambient_resume;
-extern int cfg_audio_master_volume, cfg_audio_music_volume, cfg_audio_sound_volume, cfg_audio_weather_volume;
+extern bool cfg_audio_master, cfg_audio_music, cfg_audio_sound,
+    cfg_audio_weather, no_cache_audio, weather_resume, ambient_resume;
+extern int cfg_audio_master_volume, cfg_audio_music_volume,
+    cfg_audio_sound_volume, cfg_audio_weather_volume;
 extern int cfg_a, cfg_m, cfg_s, cfg_w, cfg_va, cfg_vm, cfg_vs, cfg_vw;
- #if 1 /* WEATHER_VOL_PARTICLES */
- extern int weather_vol_smooth, weather_vol_smooth_anti_oscill, weather_smooth_avg[20];
- #endif
-extern int grid_weather_volume, grid_ambient_volume, grid_weather_volume_goal, grid_ambient_volume_goal, grid_weather_volume_step, grid_ambient_volume_step;
+#if 1 /* WEATHER_VOL_PARTICLES */
+extern int weather_vol_smooth, weather_vol_smooth_anti_oscill,
+    weather_smooth_avg[20];
+#endif
+extern int grid_weather_volume, grid_ambient_volume, grid_weather_volume_goal,
+    grid_ambient_volume_goal, grid_weather_volume_step,
+    grid_ambient_volume_step;
 extern bool sound_hint;
 
 extern const struct module sound_modules[];
 extern int re_init_sound();
 
- #ifdef SOUND_SDL
- extern errr init_sound_sdl(int argc, char **argv);
- extern errr re_init_sound_sdl(void);
- extern void close_audio_sdl(void);
- extern void do_cmd_options_sfx_sdl(void);
- extern void do_cmd_options_mus_sdl(void);
-  //#ifdef ENABLE_JUKEBOX
- extern void update_jukebox_timepos(void);
-  //#endif
- #endif
+#ifdef SOUND_SDL
+extern errr init_sound_sdl(int argc, char **argv);
+extern errr re_init_sound_sdl(void);
+extern void close_audio_sdl(void);
+extern void do_cmd_options_sfx_sdl(void);
+extern void do_cmd_options_mus_sdl(void);
+// #ifdef ENABLE_JUKEBOX
+extern void update_jukebox_timepos(void);
+// #endif
+#endif
 
 extern bool skip_received_music;
 #endif
 extern bool wind_noticable;
 extern int weather_particles_seen;
 
-extern char monster_list_name[MAX_R_IDX][MAX_CHARS], monster_list_symbol[MAX_R_IDX][2];
-extern int monster_list_code[MAX_R_IDX], monster_list_idx, monster_list_level[MAX_R_IDX];
-extern bool monster_list_any[MAX_R_IDX], monster_list_breath[MAX_R_IDX], monster_list_unique[MAX_R_IDX];
+extern char monster_list_name[MAX_R_IDX][MAX_CHARS],
+    monster_list_symbol[MAX_R_IDX][2];
+extern int monster_list_code[MAX_R_IDX], monster_list_idx,
+    monster_list_level[MAX_R_IDX];
+extern bool monster_list_any[MAX_R_IDX], monster_list_breath[MAX_R_IDX],
+    monster_list_unique[MAX_R_IDX];
 
 extern char artifact_list_name[MAX_A_IDX][MAX_CHARS];
-extern int artifact_list_code[MAX_A_IDX], artifact_list_rarity[MAX_A_IDX], artifact_list_idx;
+extern int artifact_list_code[MAX_A_IDX], artifact_list_rarity[MAX_A_IDX],
+    artifact_list_idx;
 extern int artifact_list_kidx[MAX_A_IDX];
 extern bool artifact_list_specialgene[MAX_A_IDX];
 extern char artifact_list_activation[MAX_A_IDX][MAX_CHARS];
 
 extern char kind_list_name[MAX_K_IDX][MAX_CHARS];
-extern int kind_list_tval[MAX_K_IDX], kind_list_sval[MAX_K_IDX], kind_list_rarity[MAX_K_IDX], kind_list_idx, kind_list_kidx[MAX_K_IDX];
+extern int kind_list_tval[MAX_K_IDX], kind_list_sval[MAX_K_IDX],
+    kind_list_rarity[MAX_K_IDX], kind_list_idx, kind_list_kidx[MAX_K_IDX];
 extern char kind_list_char[MAX_K_IDX];
 extern byte kind_list_attr[MAX_K_IDX];
 extern char kind_list_dizline[MAX_K_IDX][MSG_LEN];
@@ -1278,21 +1354,23 @@ extern bool lighterdarkblue;
 #ifdef WINDOWS
 extern void enable_readability_blue_win(void);
 #else
- #ifdef USE_X11
+#ifdef USE_X11
 extern void enable_readability_blue_x11(void);
- #else
+#else
 extern void enable_readability_blue_gcu(void);
 extern void set_palette(byte c, byte r, byte g, byte b);
 extern void get_palette(byte c, byte *r, byte *g, byte *b);
 extern void refresh_palette(void);
- #endif
+#endif
 #endif
 
 #ifdef RETRY_LOGIN
 extern bool rl_connection_destructible, rl_connection_destroyed, rl_password;
 extern byte rl_connection_state;
 extern bool player_pref_files_loaded;
-extern char relogin_host[40], relogin_accname[ACCNAME_LEN], relogin_accpass[PASSWORD_LEN], relogin_charname[CNAME_LEN]; //max length of IPv6 addr is 39
+extern char relogin_host[40], relogin_accname[ACCNAME_LEN],
+    relogin_accpass[PASSWORD_LEN],
+    relogin_charname[CNAME_LEN]; // max length of IPv6 addr is 39
 #endif
 
 extern int guide_lastline, guide_errno;
@@ -1302,7 +1380,8 @@ extern char guide_class[64][MAX_CHARS];
 extern char guide_skill[128][MAX_CHARS];
 extern char guide_school[64][MAX_CHARS];
 extern char guide_spell[256][MAX_CHARS];
-extern int guide_races, guide_classes, guide_skills, guide_schools, guide_spells;
+extern int guide_races, guide_classes, guide_skills, guide_schools,
+    guide_spells;
 extern char guide_chapter[256][MAX_CHARS], guide_chapter_no[256][8];
 extern int guide_chapters, guide_endofcontents;
 #ifdef BUFFER_GUIDE
@@ -1327,11 +1406,14 @@ extern char cfg_soundpack_name[MAX_CHARS], cfg_soundpack_version[MAX_CHARS];
 extern char cfg_musicpack_name[MAX_CHARS], cfg_musicpack_version[MAX_CHARS];
 extern char cfg_soundpack_subset, cfg_musicpack_subset;
 extern char soundpack_subsets, musicpack_subsets;
-//extern char soundpack_description[AUDIO_SUBSETS_MAX][MAX_CHARS * 3], soundpack_packname[AUDIO_SUBSETS_MAX][MAX_CHARS];
-extern char musicpack_description[AUDIO_SUBSETS_MAX][MAX_CHARS * 3], musicpack_packname[AUDIO_SUBSETS_MAX][MAX_CHARS];
+// extern char soundpack_description[AUDIO_SUBSETS_MAX][MAX_CHARS * 3],
+// soundpack_packname[AUDIO_SUBSETS_MAX][MAX_CHARS];
+extern char musicpack_description[AUDIO_SUBSETS_MAX][MAX_CHARS * 3],
+    musicpack_packname[AUDIO_SUBSETS_MAX][MAX_CHARS];
 
 extern int NumPlayers;
-extern char playerlist_name[MAX_PLAYERS_LISTED][NAME_LEN], playerlist[MAX_PLAYERS_LISTED][MAX_CHARS_WIDE];
+extern char playerlist_name[MAX_PLAYERS_LISTED][NAME_LEN],
+    playerlist[MAX_PLAYERS_LISTED][MAX_CHARS_WIDE];
 
 extern byte col_raindrop, col_snowflake, col_sandgrain;
 extern char c_sandgrain;
@@ -1346,8 +1428,8 @@ extern bool insanity_death;
 extern char screenshot_filename[1024];
 extern byte screenshot_height;
 
-extern int oldticks; //SOUND_SDL
-extern bool jukebox_screen; //ENABLE_JUKEBOX
+extern int oldticks;        // SOUND_SDL
+extern bool jukebox_screen; // ENABLE_JUKEBOX
 extern int oldticksds;
 
 extern bool map_town;

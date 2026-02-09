@@ -3415,6 +3415,12 @@ static void quit_hook(cptr s) {
 	if (!strcmp(ANGBAND_SYS, "gcu")) gcu_restore_colours();
 #endif
 
+	/* Save window positions/sizes before nuking terms */
+#if defined(USE_X11) || defined(USE_SDL)
+	if (!strcmp(ANGBAND_SYS, "x11") || !strcmp(ANGBAND_SYS, "sdl"))
+		all_term_data_to_term_prefs();
+#endif
+
 	/* Nuke each term */
 	for (j = ANGBAND_TERM_MAX - 1; j >= 0; j--) {
 		/* Unused */
